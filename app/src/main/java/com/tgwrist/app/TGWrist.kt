@@ -74,11 +74,18 @@ class TGWrist : Application(), LifecycleObserver {
     }
 
     init {
-        // 加载 c++ 库
+        // 这些 JNI 库由 NDK r27c 使用 libc++_shared 构建，必须先加载 C++ 运行库。
+        // 依赖库也要在 tdjni/tgcallsjni 之前加载，避免 Android linker 在启动时找不到符号。
+        System.loadLibrary("c++_shared")
+        System.loadLibrary("cryptox")
+        System.loadLibrary("sslx")
+        // TDLib is built against OpenSSL 3 while tgcalls remains on the
+        // OpenSSL 1.1 ABI. Keep the two symbol-versioned stacks separate.
+        System.loadLibrary("crypto3")
+        System.loadLibrary("ssl3")
         System.loadLibrary("tdjni")
-        System.loadLibrary("tgcallsjni")
         System.loadLibrary("leveldbjni")
+        System.loadLibrary("tgcallsjni")
         System.loadLibrary("tgxjni")
-        System.loadLibrary("tgcallsjni") // 重复加载一次可能没必要，可以去掉
     }
 }

@@ -91,24 +91,7 @@ fun LocationMessageRenderer(
         String.format(Locale.US, "%.6f", location.longitude)
     }
     val coordinates = remember(latitude, longitude) { "$latitude, $longitude" }
-    val isLiveLocation = content.livePeriod != 0
     val hasAccuracy = location.horizontalAccuracy > 0
-
-    // 直播相关文案预取，避免在 lambda 里重复 stringResource
-    val livePeriodText = if (isLiveLocation) {
-        if (content.livePeriod == Int.MAX_VALUE) {
-            stringResource(R.string.location_forever)
-        } else {
-            stringResource(R.string.location_seconds_value, content.livePeriod)
-        }
-    } else ""
-    val expiresInText =
-        if (isLiveLocation) stringResource(R.string.location_seconds_value, content.expiresIn) else ""
-    val headingText =
-        if (isLiveLocation) stringResource(R.string.location_degrees_value, content.heading) else ""
-    val proximityText = if (isLiveLocation) {
-        stringResource(R.string.location_meters_value, content.proximityAlertRadius)
-    } else ""
     val accuracyText =
         if (hasAccuracy) stringResource(R.string.location_meters_value, location.horizontalAccuracy.toInt()) else ""
 
@@ -211,48 +194,6 @@ fun LocationMessageRenderer(
                         transformationSpec = transformationSpec,
                         onCopy = ::copyText
                     )
-                }
-            }
-
-            if (isLiveLocation) {
-                item(key = "live_period") {
-                    LocationInfoCard(
-                        title = stringResource(R.string.location_live_period),
-                        value = livePeriodText,
-                        transformationSpec = transformationSpec,
-                        onCopy = ::copyText
-                    )
-                }
-
-                item(key = "expires_in") {
-                    LocationInfoCard(
-                        title = stringResource(R.string.location_expires_in),
-                        value = expiresInText,
-                        transformationSpec = transformationSpec,
-                        onCopy = ::copyText
-                    )
-                }
-
-                if (content.heading in 1..360) {
-                    item(key = "heading") {
-                        LocationInfoCard(
-                            title = stringResource(R.string.location_heading),
-                            value = headingText,
-                            transformationSpec = transformationSpec,
-                            onCopy = ::copyText
-                        )
-                    }
-                }
-
-                if (content.proximityAlertRadius > 0) {
-                    item(key = "proximity_alert_radius") {
-                        LocationInfoCard(
-                            title = stringResource(R.string.location_proximity_alert_radius),
-                            value = proximityText,
-                            transformationSpec = transformationSpec,
-                            onCopy = ::copyText
-                        )
-                    }
                 }
             }
 

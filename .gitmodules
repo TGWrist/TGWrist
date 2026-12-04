@@ -1,6 +1,7 @@
 [submodule "tdlib"]
 	path = tdlib
 	url = https://github.com/tgwrist/tdlib
+	branch = main
 [submodule "app/jni/third_party/webrtc"]
 	path = app/jni/third_party/webrtc
 	url = https://github.com/TGWrist/webrtc

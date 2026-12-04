@@ -343,9 +343,9 @@ internal fun Page1(viewModel: MainViewModel = viewModel()) {
                                 val text = if (
                                     draftMessage != null &&
                                     draftMessage.date > (lastMessages[chat.id]?.date ?: 0) &&
-                                    draftMessage.inputMessageText is TdApi.InputMessageText
+                                    draftMessage.content is TdApi.DraftMessageContentText
                                 ) {
-                                    val content = draftMessage.inputMessageText as TdApi.InputMessageText
+                                    val content = draftMessage.content as TdApi.DraftMessageContentText
                                     buildAnnotatedString {
                                         withStyle(style = SpanStyle(color = colorResource(R.color.red))) {
                                             append(stringResource(R.string.Draft))

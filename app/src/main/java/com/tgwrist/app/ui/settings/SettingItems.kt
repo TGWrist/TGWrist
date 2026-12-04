@@ -16,6 +16,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Pending
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Storage
@@ -88,6 +89,17 @@ fun buildSettingItems(
             descriptionRes = context.getString(R.string.Push_notification_desc),
             rebuildAfterAction = true
         ),
+        // 开启在线视频播放
+        /*SettingItem.Switch(
+            isSelected = Config.isOnlineVideoPlaybackEnabled,
+            onCheckedChange = { enabled ->
+                Config.isOnlineVideoPlaybackEnabled = enabled
+            },
+            titleRes = R.string.online_video_playback,
+            icon = { Icon(Icons.Rounded.Theaters, contentDescription = null) },
+            descriptionRes = context.getString(R.string.online_video_playback_desc),
+            rebuildAfterAction = true
+        ),*/
         // 增强通话通知权限获取
         /*SettingItem.Click(
             titleRes = R.string.Enhanced_call_notification,
@@ -113,6 +125,12 @@ fun buildSettingItems(
             titleRes = R.string.Firebase_settings,
             pageRoute = Destinations.settings(1),
             icon = { Icon(Icons.Rounded.Pending, contentDescription = null) }
+        ),
+        // 外观设置
+        SettingItem.ClickAndOpenPage(
+            titleRes = R.string.Appearance_settings,
+            pageRoute = Destinations.settings(3),
+            icon = { Icon(Icons.Rounded.Palette, contentDescription = null) }
         ),
         // 检查更新
         SettingItem.Click(
@@ -255,9 +273,32 @@ fun buildSettingItems(
             )
         )
     }
+    3 -> listOf(
+        SettingItem.Title(titleRes = R.string.Background_theme),
+        // 动态（跟随系统 默认）
+        SettingItem.Switch(
+            isSelected = Config.backgroundTheme == 0,
+            onCheckedChange = { if (it) Config.backgroundTheme = 0 },
+            titleRes = R.string.Background_theme_dynamic,
+            rebuildAfterAction = true
+        ),
+        // 深色
+        SettingItem.Switch(
+            isSelected = Config.backgroundTheme == 1,
+            onCheckedChange = { if (it) Config.backgroundTheme = 1 },
+            titleRes = R.string.Background_theme_dark,
+            rebuildAfterAction = true
+        ),
+        // 纯黑
+        SettingItem.Switch(
+            isSelected = Config.backgroundTheme == 2,
+            onCheckedChange = { if (it) Config.backgroundTheme = 2 },
+            titleRes = R.string.Background_theme_pure_black,
+            rebuildAfterAction = true
+        )
+    )
     else -> emptyList()
 }
-
 /**
  * 删除存储文件夹及其所有内容
  */

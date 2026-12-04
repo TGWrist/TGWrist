@@ -302,8 +302,8 @@ fun Page1(chatId: Long, chatObject: TdApi.Chat?, mediaChose: SnapshotStateList<M
     DisposableEffect(Unit) {
         // 获取聊天草稿
         chatObject?.let { chat ->
-            val draftMessage = chat.draftMessage?.inputMessageText
-            if (draftMessage is TdApi.InputMessageText) {
+            val draftMessage = chat.draftMessage?.content
+            if (draftMessage is TdApi.DraftMessageContentText) {
                 draftMessage.text?.let {
                     text = it.text
                 }
@@ -316,12 +316,10 @@ fun Page1(chatId: Long, chatObject: TdApi.Chat?, mediaChose: SnapshotStateList<M
                 if (draftMessage == null) {
                     text = ""
                 } else {
-                    draftMessage.inputMessageText?.let { inputMessageText ->
-                        if (inputMessageText is TdApi.InputMessageText) {
-                            inputMessageText.text?.let {
+                    (draftMessage.content as? TdApi.DraftMessageContentText)?.let { draftText ->
+                            draftText.text?.let {
                                 text = it.text
                             }
-                        }
                     }
                 }
             }
@@ -330,9 +328,9 @@ fun Page1(chatId: Long, chatObject: TdApi.Chat?, mediaChose: SnapshotStateList<M
         onDispose {
             // 退出作用域时要执行的代码
             val draftMessage = TdApi.DraftMessage().apply {
-                this.inputMessageText= TdApi.InputMessageText().apply {
-                    this.text = TdApi.FormattedText(text, null)
-                }
+                this.content = TdApi.DraftMessageContentText(
+                    TdApi.FormattedText(text, null), null
+                )
             }
             TgClient.send(TdApi.SetChatDraftMessage(chatId, null, draftMessage)) { result ->
                 if (result.constructor == TdApi.Ok.CONSTRUCTOR) {
@@ -694,9 +692,11 @@ fun Page1(chatId: Long, chatObject: TdApi.Chat?, mediaChose: SnapshotStateList<M
                                                 null,
                                                 null,
                                                 TdApi.InputMessageVoiceNote(
-                                                    TdApi.InputFileLocal(file.absolutePath),
-                                                    durationSec,
-                                                    waveform,
+                                                    TdApi.InputVoiceNote(
+                                                        TdApi.InputFileLocal(file.absolutePath),
+                                                        durationSec,
+                                                        waveform
+                                                    ),
                                                     null,
                                                     null
                                                 )
@@ -1084,13 +1084,16 @@ internal fun buildMediaInputMessage(
     val inputFile = TdApi.InputFileLocal(path)
     return if (type == "Video") {
         TdApi.InputMessageVideo().apply {
-            this.video = inputFile
-            this.supportsStreaming = true
+            this.video = TdApi.InputVideo(
+                inputFile, null, null, 0, null, 0, 0, 0, true
+            )
             this.caption = caption
         }
     } else {
         TdApi.InputMessagePhoto().apply {
-            this.photo = inputFile
+            this.photo = TdApi.InputPhoto(
+                inputFile, null, null, null, 0, 0
+            )
             this.caption = caption
         }
     }

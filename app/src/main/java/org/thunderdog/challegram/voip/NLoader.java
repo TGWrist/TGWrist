@@ -57,6 +57,8 @@ public class NLoader implements ReLinker.Logger {
                 loadLibraryImpl(reLinker, "c++_shared", BuildConfig.NDK_VERSION);
                 loadLibraryImpl(reLinker, "cryptox", BuildConfig.OPENSSL_VERSION_FULL);
                 loadLibraryImpl(reLinker, "sslx", BuildConfig.OPENSSL_VERSION_FULL);
+                loadLibraryImpl(reLinker, "crypto3", null);
+                loadLibraryImpl(reLinker, "ssl3", null);
                 loadLibraryImpl(reLinker, "tdjni", BuildConfig.TDLIB_VERSION);
                 loadLibraryImpl(reLinker, "leveldbjni", BuildConfig.LEVELDB_VERSION);
                 loadLibraryImpl(reLinker, "tgcallsjni", BuildConfig.JNI_VERSION /*TODO: separate variable?*/);

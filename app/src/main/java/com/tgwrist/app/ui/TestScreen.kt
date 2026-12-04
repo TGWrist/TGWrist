@@ -26,7 +26,9 @@ import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.MicOff
+import androidx.compose.material.icons.rounded.Theaters
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,12 +53,19 @@ import androidx.wear.compose.material3.CompactButton
 import androidx.wear.compose.material3.FilledIconButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.IconButtonDefaults
+import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TextButton
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
+import com.tgwrist.app.R
 import com.tgwrist.app.data.MediaPickerRequest
 import com.tgwrist.app.data.MediaPickerType
+import com.tgwrist.app.runtime.Config
 import com.tgwrist.app.utils.LocalGlobalAppState
 
 // 文件级 state：跨 composition 销毁、跨 navigation 都能存活（只在进程被杀时丢失）。
@@ -69,9 +79,11 @@ fun TestScreen() {
 
     val listState = rememberTransformingLazyColumnState()
     val overscroll = rememberOverscrollEffect()
+    val transformationSpec = rememberTransformationSpec()
     val context = LocalContext.current
     val appState = LocalGlobalAppState.current
     val navController = appState.navController
+    val isOnlineVideoPlaybackEnabled by Config.isOnlineVideoPlaybackEnabledFlow.collectAsState()
 
     var selected1 by remember { mutableStateOf(false) }
     var selected2 by remember { mutableStateOf(false) }
@@ -92,6 +104,43 @@ fun TestScreen() {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                item {
+                    ListHeader {
+                        Text(
+                            style = MaterialTheme.typography.titleLarge,
+                            textAlign = TextAlign.Center,
+                            text = "App Test",
+                            color = Color.White,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                item {
+                    RadioButton(
+                        selected = isOnlineVideoPlaybackEnabled,
+                        onSelect = {
+                            Config.isOnlineVideoPlaybackEnabled = !isOnlineVideoPlaybackEnabled
+                        },
+                        transformation = SurfaceTransformation(transformationSpec),
+                        icon = {
+                            Icon(Icons.Rounded.Theaters, contentDescription = null)
+                        },
+                        enabled = true,
+                        secondaryLabel = {
+                            Text(
+                                text = stringResource(R.string.online_video_playback_desc),
+                                maxLines = 10
+                            )
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .transformedHeight(this, transformationSpec)
+                    ) {
+                        Text(stringResource(R.string.online_video_playback))
+                    }
+                }
+
                 item {
                     Text(
                         style = MaterialTheme.typography.bodySmall,

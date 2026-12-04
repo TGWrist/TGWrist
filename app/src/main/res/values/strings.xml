@@ -66,6 +66,8 @@
     <string name="Logout">Logout</string>
     <string name="Invalid_phone_number">Phone number must include a country code. The country code should be entered before the phone number (e.g., 1 555 123 4567).</string>
     <string name="Push_notification">Push notification</string>
+    <string name="online_video_playback">Online video playback</string>
+    <string name="online_video_playback_desc">Play MessageVideo media while it is downloading. Some videos may fail to play.</string>
     <string name="Private_Chat">Private Chat</string>
     <string name="Bot">Bot</string>
     <string name="Lately">Recently</string>
@@ -85,6 +87,22 @@
     <string name="Phone_Number_Tip">Please wait to be redirected to the next page, and ensure you have a stable internet connection.</string>
     <string name="pause">pause</string>
     <string name="play">play</string>
+    <string name="video_rewind">Rewind 10 seconds</string>
+    <string name="video_forward">Forward 10 seconds</string>
+    <string name="video_retry">Retry video playback</string>
+    <string name="video_playback_error">Unable to play video</string>
+    <string name="video_unsupported_format">Unsupported video format</string>
+    <string name="video_decoder_error">Video decoder error</string>
+    <string name="video_buffering">Buffering</string>
+    <string name="video_buffering_speed">Buffering · +%1$d ms/s</string>
+    <string name="video_replay">Replay video</string>
+    <string name="video_seek">Video progress</string>
+    <string name="video_time">%1$s / %2$s</string>
+    <string name="video_show_controls">Show playback controls</string>
+    <string name="video_hide_controls">Hide playback controls</string>
+    <string name="video_volume_down">Decrease volume</string>
+    <string name="video_volume_up">Increase volume</string>
+    <string name="video_volume_percent">Volume %1$d%%</string>
     <string name="file_size">Size</string>
     <string name="file_type">Type</string>
     <string name="download_file">Download</string>
@@ -95,6 +113,7 @@
     <string name="file_saved_to_path">Saved to: %s</string>
     <string name="file_save_failed">Failed to save file</string>
     <string name="play_video">Play Video</string>
+    <string name="play_video_online">Play online</string>
     <string name="open_with_external">Open with…</string>
     <string name="save_to_media_library">Save to Media Library</string>
     <string name="saved_to_media_library">Saved to Media Library</string>
@@ -467,4 +486,9 @@
     <string name="Proxy_invalid_port">Please enter a valid port (1–65535)</string>
     <string name="Proxy_invalid_secret">Please enter the MTProto secret</string>
     <string name="Phone_number_input_hint">Enter country code followed by your phone number (e.g., 1 555 123 4567)</string>
+    <string name="Appearance_settings">Appearance</string>
+    <string name="Background_theme">Background Theme</string>
+    <string name="Background_theme_pure_black">Pure Black</string>
+    <string name="Background_theme_dark">Dark</string>
+    <string name="Background_theme_dynamic">Dynamic (System)</string>
 </resources>

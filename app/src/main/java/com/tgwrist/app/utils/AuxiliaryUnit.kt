@@ -23,7 +23,7 @@ fun TdApi.Message.copy(
     hasTimestampedMedia: Boolean = this.hasTimestampedMedia,
     isChannelPost: Boolean = this.isChannelPost,
     isPaidStarSuggestedPost: Boolean = this.isPaidStarSuggestedPost,
-    isPaidTonSuggestedPost: Boolean = this.isPaidTonSuggestedPost,
+    isPaidGramSuggestedPost: Boolean = this.isPaidGramSuggestedPost,
     containsUnreadMention: Boolean = this.containsUnreadMention,
     date: Int = this.date,
     editDate: Int = this.editDate,
@@ -52,47 +52,46 @@ fun TdApi.Message.copy(
     replyMarkup: TdApi.ReplyMarkup? = this.replyMarkup
 ): TdApi.Message {
 
-    return TdApi.Message(
-        id,
-        senderId,
-        chatId,
-        sendingState,
-        schedulingState,
-        isOutgoing,
-        isPinned,
-        isFromOffline,
-        canBeSaved,
-        hasTimestampedMedia,
-        isChannelPost,
-        isPaidStarSuggestedPost,
-        isPaidTonSuggestedPost,
-        containsUnreadMention,
-        date,
-        editDate,
-        forwardInfo,
-        importInfo,
-        interactionInfo,
-        unreadReactions,
-        factCheck,
-        suggestedPostInfo,
-        replyTo,
-        topicId,
-        selfDestructType,
-        selfDestructIn,
-        autoDeleteIn,
-        viaBotUserId,
-        senderBusinessBotUserId,
-        senderBoostCount,
-        senderTag,
-        paidMessageStarCount,
-        authorSignature,
-        mediaAlbumId,
-        effectId,
-        restrictionInfo,
-        summaryLanguageCode,
-        content,
-        replyMarkup
-    )
+    return TdApi.Message().apply {
+        this.id = id
+        this.senderId = senderId
+        this.chatId = chatId
+        this.sendingState = sendingState
+        this.schedulingState = schedulingState
+        this.isOutgoing = isOutgoing
+        this.isPinned = isPinned
+        this.isFromOffline = isFromOffline
+        this.canBeSaved = canBeSaved
+        this.hasTimestampedMedia = hasTimestampedMedia
+        this.isChannelPost = isChannelPost
+        this.isPaidStarSuggestedPost = isPaidStarSuggestedPost
+        this.isPaidGramSuggestedPost = isPaidGramSuggestedPost
+        this.date = date
+        this.editDate = editDate
+        this.forwardInfo = forwardInfo
+        this.importInfo = importInfo
+        this.interactionInfo = interactionInfo
+        this.unreadReactions = unreadReactions
+        this.factCheck = factCheck
+        this.suggestedPostInfo = suggestedPostInfo
+        this.replyTo = replyTo
+        this.topicId = topicId
+        this.selfDestructType = selfDestructType
+        this.selfDestructIn = selfDestructIn
+        this.autoDeleteIn = autoDeleteIn
+        this.viaBotUserId = viaBotUserId
+        this.senderBusinessBotUserId = senderBusinessBotUserId
+        this.senderBoostCount = senderBoostCount
+        this.senderTag = senderTag
+        this.paidMessageStarCount = paidMessageStarCount
+        this.authorSignature = authorSignature
+        this.mediaAlbumId = mediaAlbumId
+        this.effectId = effectId
+        this.restrictionInfo = restrictionInfo
+        this.summaryLanguageCode = summaryLanguageCode
+        this.content = content
+        this.replyMarkup = replyMarkup
+    }
 }
 
 /**

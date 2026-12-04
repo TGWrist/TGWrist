@@ -1,4 +1,5 @@
 <resources>
+    
     <string name="Phone_Number">전화번호</string>
     <string name="Login">로그인</string>
     <string name="Login_code">로그인 코드</string>
@@ -65,6 +66,8 @@
     <string name="Logout">로그아웃</string>
     <string name="Invalid_phone_number">전화번호에는 국가 코드가 포함되어야 합니다. 국가 코드는 전화번호 앞에 입력해야 합니다 (예: 82 10 1234 5678).</string>
     <string name="Push_notification">푸시 알림</string>
+    <string name="online_video_playback">온라인 동영상</string>
+    <string name="online_video_playback_desc">다운로드 중 동영상을 재생합니다.</string>
     <string name="Private_Chat">개인 채팅</string>
     <string name="Bot">봇</string>
     <string name="Lately">최근</string>
@@ -84,6 +87,22 @@
     <string name="Phone_Number_Tip">다음 페이지로 리디렉션될 때까지 기다려 주시고 안정적인 인터넷 연결을 확보해 주세요.</string>
     <string name="pause">일시정지</string>
     <string name="play">재생</string>
+    <string name="video_rewind">10초 뒤로</string>
+    <string name="video_forward">10초 앞으로</string>
+    <string name="video_retry">동영상 다시 시도</string>
+    <string name="video_playback_error">동영상을 재생할 수 없음</string>
+    <string name="video_unsupported_format">지원하지 않는 동영상 형식</string>
+    <string name="video_decoder_error">동영상 디코더 오류</string>
+    <string name="video_buffering">버퍼링 중</string>
+    <string name="video_buffering_speed">버퍼링 · +%1$d ms/s</string>
+    <string name="video_replay">동영상 다시 재생</string>
+    <string name="video_seek">동영상 진행률</string>
+    <string name="video_time">%1$s / %2$s</string>
+    <string name="video_show_controls">컨트롤 표시</string>
+    <string name="video_hide_controls">컨트롤 숨기기</string>
+    <string name="video_volume_down">볼륨 낮추기</string>
+    <string name="video_volume_up">볼륨 높이기</string>
+    <string name="video_volume_percent">볼륨 %1$d%%</string>
     <string name="file_size">크기</string>
     <string name="file_type">유형</string>
     <string name="download_file">다운로드</string>
@@ -94,6 +113,7 @@
     <string name="file_saved_to_path">저장 위치: %s</string>
     <string name="file_save_failed">파일 저장 실패</string>
     <string name="play_video">동영상 재생</string>
+    <string name="play_video_online">온라인 재생</string>
     <string name="open_with_external">다른 앱으로 열기…</string>
     <string name="save_to_media_library">미디어 라이브러리에 저장</string>
     <string name="saved_to_media_library">미디어 라이브러리에 저장됨</string>
@@ -466,4 +486,9 @@
     <string name="Proxy_invalid_port">유효한 포트를 입력해 주세요 (1–65535)</string>
     <string name="Proxy_invalid_secret">MTProto 시크릿을 입력해 주세요</string>
     <string name="Phone_number_input_hint">국가 코드 뒤에 전화번호를 입력하세요 (예: 82 10 1234 5678)</string>
+    <string name="Appearance_settings">외관</string>
+    <string name="Background_theme">배경 테마</string>
+    <string name="Background_theme_dynamic">동적 (시스템)</string>
+    <string name="Background_theme_dark">어두운</string>
+    <string name="Background_theme_pure_black">순수 검정</string>
 </resources>

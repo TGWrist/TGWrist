@@ -1,4 +1,5 @@
 <resources>
+    
     <string name="Phone_Number">電話番号</string>
     <string name="Login">ログイン</string>
     <string name="Login_code">ログインコード</string>
@@ -65,6 +66,8 @@
     <string name="Logout">ログアウト</string>
     <string name="Invalid_phone_number">電話番号には国コードを含める必要があります。国コードは電話番号の前に入力してください（例：81 90 1234 5678）。</string>
     <string name="Push_notification">プッシュ通知</string>
+    <string name="online_video_playback">オンライン再生</string>
+    <string name="online_video_playback_desc">ダウンロード中に動画を再生します。</string>
     <string name="Private_Chat">プライベートチャット</string>
     <string name="Bot">ボット</string>
     <string name="Lately">最近</string>
@@ -84,6 +87,22 @@
     <string name="Phone_Number_Tip">次のページにリダイレクトされるまでお待ちください。安定したインターネット接続を確保してください。</string>
     <string name="pause">一時停止</string>
     <string name="play">再生</string>
+    <string name="video_rewind">10秒戻る</string>
+    <string name="video_forward">10秒進む</string>
+    <string name="video_retry">動画を再試行</string>
+    <string name="video_playback_error">動画を再生できません</string>
+    <string name="video_unsupported_format">非対応の動画形式</string>
+    <string name="video_decoder_error">動画デコーダーエラー</string>
+    <string name="video_buffering">読み込み中</string>
+    <string name="video_buffering_speed">読み込み · +%1$d ms/s</string>
+    <string name="video_replay">動画を再再生</string>
+    <string name="video_seek">動画の進行状況</string>
+    <string name="video_time">%1$s / %2$s</string>
+    <string name="video_show_controls">操作を表示</string>
+    <string name="video_hide_controls">操作を非表示</string>
+    <string name="video_volume_down">音量を下げる</string>
+    <string name="video_volume_up">音量を上げる</string>
+    <string name="video_volume_percent">音量 %1$d%%</string>
     <string name="file_size">サイズ</string>
     <string name="file_type">タイプ</string>
     <string name="download_file">ダウンロード</string>
@@ -94,6 +113,7 @@
     <string name="file_saved_to_path">保存先：%s</string>
     <string name="file_save_failed">ファイルの保存に失敗しました</string>
     <string name="play_video">動画を再生</string>
+    <string name="play_video_online">オンライン再生</string>
     <string name="open_with_external">他のアプリで開く…</string>
     <string name="save_to_media_library">メディアライブラリに保存</string>
     <string name="saved_to_media_library">メディアライブラリに保存しました</string>
@@ -466,4 +486,9 @@
     <string name="Proxy_invalid_port">有効なポートを入力してください（1–65535）</string>
     <string name="Proxy_invalid_secret">MTProtoシークレットを入力してください</string>
     <string name="Phone_number_input_hint">国コードに続けて電話番号を入力してください（例：81 90 1234 5678）</string>
+    <string name="Appearance_settings">外観</string>
+    <string name="Background_theme">背景テーマ</string>
+    <string name="Background_theme_dynamic">ダイナミック（システム）</string>
+    <string name="Background_theme_dark">ダーク</string>
+    <string name="Background_theme_pure_black">ピュアブラック</string>
 </resources>

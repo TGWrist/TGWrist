@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -59,7 +60,9 @@ import com.tgwrist.app.TGWrist
 import com.tgwrist.app.data.MediaPickerRequest
 import com.tgwrist.app.data.MediaPickerType
 import com.tgwrist.app.runtime.ChatMessagesRepository
+import com.tgwrist.app.runtime.Config
 import com.tgwrist.app.runtime.TgClient
+import com.tgwrist.app.media.TdlibVideoUri
 import com.tgwrist.app.ui.Destinations
 import com.tgwrist.app.ui.chat.buildMediaInputMessage
 import com.tgwrist.app.ui.chat.resolveContentUriToFile
@@ -110,6 +113,7 @@ fun VideoMessageRenderer(
     val navController = messageRenderContext.navController
     val coroutineScope = rememberCoroutineScope()
     val appState = LocalGlobalAppState.current
+    val onlinePlaybackEnabled by Config.isOnlineVideoPlaybackEnabledFlow.collectAsState()
 
     val isEditing = remember { mutableStateOf(false) }
     val editText = remember { mutableStateOf("") }
@@ -118,7 +122,7 @@ fun VideoMessageRenderer(
     var translateCaption by remember { mutableStateOf<TdApi.FormattedText?>(null) }
     val videoFileSize = remember { content.video.video.size }
     val fileSizeText = remember(videoFileSize) { formatFileSize(videoFileSize) }
-    val mimeType = remember(content.video) { content.video.mimeType.ifBlank { "video/*" } }
+    val mimeType = remember(content.video) { content.video.mimeType.ifBlank { "video/mp4" } }
 
     // 字符串变量
     val strFileSaveFailed = stringResource(R.string.file_save_failed)
@@ -503,6 +507,53 @@ fun VideoMessageRenderer(
                 }
             }
 
+            // ========== 在线播放按钮（实验性） ==========
+            if (onlinePlaybackEnabled &&
+                videoFileUrl.isBlank() &&
+                video?.local?.isDownloadingCompleted != true
+            ) {
+                item(key = "online_play_button") {
+                    FilledTonalButton(
+                        onClick = {
+                            video?.let {
+                                // A streaming request owns the TDLib file range. Stop a full
+                                // download first so the two DownloadFile requests do not cancel
+                                // each other unexpectedly.
+                                if (isDownloading) cancelDownload()
+                                val size = it.size.takeIf { value -> value > 0L }
+                                    ?: it.expectedSize
+                                navController.navigate(
+                                    Destinations.videoView(
+                                        TdlibVideoUri.build(
+                                            fileId = it.id,
+                                            size = size,
+                                            durationSeconds = content.video.duration,
+                                            mimeType = mimeType,
+                                        )
+                                    )
+                                )
+                            }
+                        },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.play_video_online),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        },
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayCircle,
+                                contentDescription = "Play online",
+                            )
+                        },
+                        transformation = SurfaceTransformation(transformationSpec),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .transformedHeight(this, transformationSpec)
+                    )
+                }
+            }
+
             // ========== 下载按钮 ==========
             if (videoFileUrl.isBlank() && !isDownloading) {
                 item(key = "download_button") {
@@ -615,7 +666,6 @@ fun VideoMessageRenderer(
                 }
             }
 
-            // ========== 播放按钮（视频已下载完成时显示） ==========
             if (videoFileUrl.isNotBlank() && !isDownloading) {
                 item(key = "play_button") {
                     FilledTonalButton(

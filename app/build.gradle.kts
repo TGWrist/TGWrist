@@ -10,7 +10,7 @@ plugins {
 android {
     namespace = "com.tgwrist.app"
     compileSdk {
-        version = release(36) {
+        version = release(37) {
             minorApiLevel = 1
         }
     }
@@ -21,8 +21,8 @@ android {
         applicationId = "com.tgwrist.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 35
-        versionName = "4.0.2"
+        versionCode = 40
+        versionName = "4.1.2"
     }
 
     flavorDimensions += "abi"
@@ -160,6 +160,7 @@ dependencies {
     implementation(libs.androidx.media3.common.ktx)
     implementation(libs.lottie.compose)
     implementation(libs.relinker)
+    implementation(libs.androidx.palette.ktx)
     implementation(libs.checker.qual)
     implementation(libs.zxing.core)
     androidTestImplementation(libs.ui.test.junit4)

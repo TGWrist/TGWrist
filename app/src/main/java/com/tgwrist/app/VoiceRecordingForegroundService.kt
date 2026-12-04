@@ -13,6 +13,8 @@ import android.os.PowerManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.wear.ongoing.OngoingActivity
+import androidx.wear.ongoing.Status
 import com.tgwrist.app.runtime.VoiceRecordingState
 
 /**
@@ -89,6 +91,7 @@ class VoiceRecordingForegroundService : Service() {
         } else {
             startForeground(NOTIFICATION_ID, notification)
         }
+        setupWearOngoingActivity()
         isForegroundStarted = true
     }
 
@@ -145,6 +148,25 @@ class VoiceRecordingForegroundService : Service() {
                 getString(R.string.Voice_record_cancel),
                 cancelPendingIntent()
             )
+
+    private fun setupWearOngoingActivity() {
+        val builder = buildNotification()
+        val title = getString(R.string.Voice_record_notification_title)
+        val status = Status.Builder()
+            .addTemplate(title)
+            .build()
+
+        val ongoingActivity = OngoingActivity.Builder(this, NOTIFICATION_ID, builder)
+            .setStaticIcon(R.mipmap.ic_launcher_round)
+            .setStatus(status)
+            .setTouchIntent(returnPendingIntent())
+            .build()
+
+        ongoingActivity.apply(this)
+        // OngoingActivity.apply updates the builder; notify again so Wear OS recognizes it.
+        val manager = getSystemService(NotificationManager::class.java)
+        manager?.notify(NOTIFICATION_ID, builder.build())
+    }
 
     private fun stopRecordingService() {
         if (wakeLock?.isHeld == true) {

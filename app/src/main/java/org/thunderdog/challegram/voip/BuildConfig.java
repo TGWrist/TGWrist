@@ -55,7 +55,7 @@ public final class BuildConfig {
     // Field from default config.
     public static final String LEVELDB_VERSION = "6.0.0";
     // Field from product flavor: universal
-    public static final String NDK_VERSION = "23.2.8568313";
+    public static final String NDK_VERSION = "27.3.13750724";
     // Field from default config.
     public static final String OPENSSL_VERSION = "1.1";
     // Field from default config.

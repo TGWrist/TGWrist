@@ -1,4 +1,5 @@
 <resources>
+    
     <string name="Phone_Number">फ़ोन नंबर</string>
     <string name="Login">लॉगिन</string>
     <string name="Login_code">लॉगिन कोड</string>
@@ -65,6 +66,8 @@
     <string name="Logout">लॉगआउट</string>
     <string name="Invalid_phone_number">फ़ोन नंबर में देश कोड शामिल होना चाहिए। देश कोड फ़ोन नंबर से पहले दर्ज करें (जैसे: 91 98765 43210)।</string>
     <string name="Push_notification">पुश सूचनाएँ</string>
+    <string name="online_video_playback">ऑनलाइन वीडियो</string>
+    <string name="online_video_playback_desc">डाउनलोड होते समय वीडियो चलाएँ।</string>
     <string name="Private_Chat">निजी चैट</string>
     <string name="Bot">बॉट</string>
     <string name="Lately">हाल ही में</string>
@@ -84,6 +87,22 @@
     <string name="Phone_Number_Tip">कृपया अगले पेज पर रीडायरेक्ट होने का इंतज़ार करें और सुनिश्चित करें कि आपके पास स्थिर इंटरनेट कनेक्शन है।</string>
     <string name="pause">रोकें</string>
     <string name="play">चलाएँ</string>
+    <string name="video_rewind">10 सेकंड पीछे</string>
+    <string name="video_forward">10 सेकंड आगे</string>
+    <string name="video_retry">वीडियो फिर चलाएँ</string>
+    <string name="video_playback_error">वीडियो नहीं चल सका</string>
+    <string name="video_unsupported_format">असमर्थित वीडियो फ़ॉर्मेट</string>
+    <string name="video_decoder_error">वीडियो डिकोडर त्रुटि</string>
+    <string name="video_buffering">बफ़र हो रहा है</string>
+    <string name="video_buffering_speed">बफ़रिंग · +%1$d ms/s</string>
+    <string name="video_replay">वीडियो फिर चलाएँ</string>
+    <string name="video_seek">वीडियो प्रगति</string>
+    <string name="video_time">%1$s / %2$s</string>
+    <string name="video_show_controls">कंट्रोल दिखाएँ</string>
+    <string name="video_hide_controls">कंट्रोल छिपाएँ</string>
+    <string name="video_volume_down">आवाज़ घटाएँ</string>
+    <string name="video_volume_up">आवाज़ बढ़ाएँ</string>
+    <string name="video_volume_percent">आवाज़ %1$d%%</string>
     <string name="file_size">आकार</string>
     <string name="file_type">प्रकार</string>
     <string name="download_file">डाउनलोड</string>
@@ -94,6 +113,7 @@
     <string name="file_saved_to_path">यहाँ सहेजा गया: %s</string>
     <string name="file_save_failed">फ़ाइल सहेजने में विफल</string>
     <string name="play_video">वीडियो चलाएँ</string>
+    <string name="play_video_online">ऑनलाइन चलाएँ</string>
     <string name="open_with_external">इससे खोलें…</string>
     <string name="save_to_media_library">मीडिया लाइब्रेरी में सहेजें</string>
     <string name="saved_to_media_library">मीडिया लाइब्रेरी में सहेजा गया</string>
@@ -466,4 +486,9 @@
     <string name="Proxy_invalid_port">कृपया मान्य पोर्ट दर्ज करें (1–65535)</string>
     <string name="Proxy_invalid_secret">कृपया MTProto सीक्रेट दर्ज करें</string>
     <string name="Phone_number_input_hint">देश कोड के बाद अपना फ़ोन नंबर दर्ज करें (जैसे: 91 98765 43210)</string>
+    <string name="Appearance_settings">दिखावट</string>
+    <string name="Background_theme">पृष्ठभूमि थीम</string>
+    <string name="Background_theme_dynamic">गतिशील (सिस्टम)</string>
+    <string name="Background_theme_dark">गहरा</string>
+    <string name="Background_theme_pure_black">शुद्ध काला</string>
 </resources>

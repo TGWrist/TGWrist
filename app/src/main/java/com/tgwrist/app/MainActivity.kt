@@ -9,7 +9,6 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -320,9 +319,10 @@ class MainActivity : ComponentActivity() {
                         content = globalDialogItem.content,
                     )
 
-                    // 跨页面UI元素流动
-                    SharedTransitionLayout {
-                        SwipeDismissableNavHost(
+                    // Wear 的 curved layout 使用 lookahead 测量；SharedTransitionLayout
+                    // 在页面切换时会让 CurvedLayout 的节点短暂失配，触发
+                    // “LayoutNode not found in RectList”。导航宿主不需要该实验性包装。
+                    SwipeDismissableNavHost(
                             navController = navController,
                             state = swipeState,
                             startDestination = if (userInfo == null) Destinations.LOGIN else Destinations.HOME,
@@ -456,7 +456,6 @@ class MainActivity : ComponentActivity() {
                             composable(Destinations.TEST) {
                                 TestScreen()
                             }
-                        }
                     }
                 }
             }

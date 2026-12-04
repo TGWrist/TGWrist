@@ -241,7 +241,7 @@ fun handleAllMessages(
         // 赠送星星
         is TdApi.MessageGiftedStars -> buildAnnotatedString { appendLabel(R.string.msg_type_gifted_stars) }
         // 赠送 TON
-        is TdApi.MessageGiftedTon -> buildAnnotatedString { appendLabel(R.string.msg_type_gifted_ton) }
+        is TdApi.MessageGiftedGrams -> buildAnnotatedString { appendLabel(R.string.msg_type_gifted_ton) }
         // 抽奖
         is TdApi.MessageGiveaway -> buildAnnotatedString { appendLabel(R.string.msg_type_giveaway) }
         // 抽奖完成
@@ -459,7 +459,7 @@ handleAllMessages.kt:235
 TdApi.MessageGiftedStars
 handleAllMessages.kt:237
 47
-TdApi.MessageGiftedTon
+TdApi.MessageGiftedGrams
 handleAllMessages.kt:239
 48
 TdApi.MessageGiveaway

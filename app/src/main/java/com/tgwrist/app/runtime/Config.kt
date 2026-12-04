@@ -15,6 +15,7 @@ import com.tgwrist.app.data.ReplyMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.drinkless.tdlib.TdApi
+import java.util.Locale
 import java.util.UUID
 
 object Config {
@@ -50,6 +51,28 @@ object Config {
         set(value) {
             prefs.edit { putBoolean("isOpenNotification", value) }
             _isOpenNotification.value = value
+        }
+
+    // 是否开启在线视频播放功能
+    private val _isOnlineVideoPlaybackEnabled = MutableStateFlow(false)
+    val isOnlineVideoPlaybackEnabledFlow = _isOnlineVideoPlaybackEnabled.asStateFlow()
+
+    var isOnlineVideoPlaybackEnabled: Boolean
+        get() = _isOnlineVideoPlaybackEnabled.value
+        set(value) {
+            prefs.edit { putBoolean("isOnlineVideoPlaybackEnabled", value) }
+            _isOnlineVideoPlaybackEnabled.value = value
+        }
+
+    // 背景主题（0=动态跟随系统, 1=深色, 2=纯黑）
+    private val _backgroundTheme = MutableStateFlow(0)
+    val backgroundThemeFlow = _backgroundTheme.asStateFlow()
+
+    var backgroundTheme: Int
+        get() = _backgroundTheme.value
+        set(value) {
+            prefs.edit { putInt("BackgroundTheme", value) }
+            _backgroundTheme.value = value
         }
 
     // 回复消息信息记录
@@ -123,8 +146,14 @@ object Config {
     private const val ARCHIVE_LIST = "ARCHIVE"
 
     fun init(context: Context) {
+        val installer = context.packageManager.getInstallerPackageName(context.packageName)
         prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         _isOpenNotification.value = prefs.getBoolean("isOpenNotification", false)
+        val isOnlineVideoPlaybackEnabledDefault =
+            installer == "com.android.vending" || !isSimplifiedChinese()
+        _isOnlineVideoPlaybackEnabled.value =
+            prefs.getBoolean("isOnlineVideoPlaybackEnabled", isOnlineVideoPlaybackEnabledDefault)
+        _backgroundTheme.value = prefs.getInt("BackgroundTheme", 0)
         loadProxies()
 
         // 订阅连接状态更新
@@ -219,6 +248,13 @@ object Config {
                 }
             }
         }
+    }
+
+    private fun isSimplifiedChinese(): Boolean {
+        val locale = Locale.getDefault()
+
+        return locale.language == "zh" &&
+                (locale.script == "Hans" || locale.country in listOf("CN", "SG"))
     }
 
     private fun handleAccentColors(update: TdApi.UpdateAccentColors) {
@@ -375,7 +411,7 @@ object Config {
                 Log.d("Config-Tdlib", "DisableProxy result: $result")
             }
         } else {
-            TgClient.send(TdApi.AddProxy(active.toTdProxy(), true)) { result ->
+            TgClient.send(TdApi.AddProxy(active.toTdProxy(), true, null)) { result ->
                 Log.d("Config-Tdlib", "AddProxy result: $result")
             }
         }

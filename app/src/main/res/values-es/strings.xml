@@ -1,4 +1,5 @@
 <resources>
+    
     <string name="Phone_Number">Número de teléfono</string>
     <string name="Login">Iniciar sesión</string>
     <string name="Login_code">Código de inicio de sesión</string>
@@ -65,6 +66,8 @@
     <string name="Logout">Cerrar sesión</string>
     <string name="Invalid_phone_number">El número de teléfono debe incluir un código de país. El código debe introducirse antes del número (ej.: 34 612 345 678).</string>
     <string name="Push_notification">Notificaciones push</string>
+    <string name="online_video_playback">Reproducción online</string>
+    <string name="online_video_playback_desc">Reproduce el vídeo mientras se descarga.</string>
     <string name="Private_Chat">Chat privado</string>
     <string name="Bot">Bot</string>
     <string name="Lately">Recientemente</string>
@@ -84,6 +87,22 @@
     <string name="Phone_Number_Tip">Por favor, espere a ser redirigido a la siguiente página y asegúrese de tener una conexión a Internet estable.</string>
     <string name="pause">Pausa</string>
     <string name="play">Reproducir</string>
+    <string name="video_rewind">Retroceder 10 segundos</string>
+    <string name="video_forward">Avanzar 10 segundos</string>
+    <string name="video_retry">Reintentar vídeo</string>
+    <string name="video_playback_error">No se puede reproducir el vídeo</string>
+    <string name="video_unsupported_format">Formato de vídeo no compatible</string>
+    <string name="video_decoder_error">Error del decodificador</string>
+    <string name="video_buffering">Cargando</string>
+    <string name="video_buffering_speed">Cargando · +%1$d ms/s</string>
+    <string name="video_replay">Repetir vídeo</string>
+    <string name="video_seek">Progreso del vídeo</string>
+    <string name="video_time">%1$s / %2$s</string>
+    <string name="video_show_controls">Mostrar controles</string>
+    <string name="video_hide_controls">Ocultar controles</string>
+    <string name="video_volume_down">Bajar volumen</string>
+    <string name="video_volume_up">Subir volumen</string>
+    <string name="video_volume_percent">Volumen %1$d%%</string>
     <string name="file_size">Tamaño</string>
     <string name="file_type">Tipo</string>
     <string name="download_file">Descargar</string>
@@ -94,6 +113,7 @@
     <string name="file_saved_to_path">Guardado en: %s</string>
     <string name="file_save_failed">Error al guardar el archivo</string>
     <string name="play_video">Reproducir vídeo</string>
+    <string name="play_video_online">Reproducir online</string>
     <string name="open_with_external">Abrir con…</string>
     <string name="save_to_media_library">Guardar en la biblioteca multimedia</string>
     <string name="saved_to_media_library">Guardado en la biblioteca multimedia</string>
@@ -466,4 +486,9 @@
     <string name="Proxy_invalid_port">Introduce un puerto válido (1–65535)</string>
     <string name="Proxy_invalid_secret">Introduce el secreto MTProto</string>
     <string name="Phone_number_input_hint">Introduce el código de país seguido de tu número de teléfono (ej.: 34 612 345 678)</string>
+    <string name="Appearance_settings">Apariencia</string>
+    <string name="Background_theme">Tema de fondo</string>
+    <string name="Background_theme_dynamic">Dinámico (sistema)</string>
+    <string name="Background_theme_dark">Oscuro</string>
+    <string name="Background_theme_pure_black">Negro puro</string>
 </resources>

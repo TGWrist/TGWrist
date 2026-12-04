@@ -1,24 +1,28 @@
 package com.tgwrist.app.ui.theme
 
-import android.os.Build
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.dynamicColorScheme
+import com.tgwrist.app.runtime.Config
 
 @Composable
 fun TGWristTheme(
     content: @Composable () -> Unit
 ) {
-    /**
-     * Empty theme to customize for your app.
-     * See: https://developer.android.com/jetpack/compose/designsystems/custom
-     */
     val context = LocalContext.current
+    val backgroundTheme by Config.backgroundThemeFlow.collectAsState()
+
+    val colorScheme = when (backgroundTheme) {
+        1 -> wearColorScheme
+        2 -> wearColorSchemeBlack
+        else -> dynamicColorScheme(context) ?: wearColorScheme // 0 = 自动（默认）
+    }
+
     MaterialTheme(
-        colorScheme = dynamicColorScheme(context) ?: wearColorScheme, // 应用这个蓝色的配色方案
+        colorScheme = colorScheme,
         typography = MaterialTheme.typography,
         content = content
     )

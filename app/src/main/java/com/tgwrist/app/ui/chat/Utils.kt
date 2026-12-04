@@ -363,9 +363,9 @@ fun CustomTextInput(
 
                     // 设置草稿
                     val draftMessage = TdApi.DraftMessage().apply {
-                        this.inputMessageText= TdApi.InputMessageText().apply {
-                            this.text = TdApi.FormattedText(text, null)
-                        }
+                        this.content = TdApi.DraftMessageContentText(
+                            TdApi.FormattedText(text, null), null
+                        )
                     }
                     if (chatId != -1L) {
                         TgClient.send(TdApi.SetChatDraftMessage(chatId, null, draftMessage)) { result ->
